@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Item {
+  id          String   @id @default(cuid())
+  externalKey String   @unique
+  title       String
+  status      String
+  summary     String?
+  payload     Json
+  collectedAt DateTime
+  updatedAt   DateTime @updatedAt
+  sourceUrl   String?
+  rawHash     String?
+  adapterId   String
+  scrapeMeta  Json?
+
+  @@index([status])
+  @@index([adapterId])
+  @@index([collectedAt])
+}
+
+model CrawlJob {
+  id           String    @id @default(cuid())
+  adapterId    String
+  status       String
+  startedAt    DateTime?
+  finishedAt   DateTime?
+  counts       Json?
+  errorSummary String?
+  createdAt    DateTime  @default(now())
+
+  @@index([status])
+  @@index([createdAt])
+}
