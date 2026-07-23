@@ -36,8 +36,6 @@ export async function fetchHtml({ url, ctx, headers }: FetchHtmlOptions): Promis
             ...headers,
           },
           signal: controller.signal,
-          // Follow redirects (undici Dispatcher option via opaque cast for version drift)
-          ...({ maxRedirections: 5 } as Record<string, unknown>),
         });
 
         const statusCode = response.statusCode;
